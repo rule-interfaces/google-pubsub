@@ -4,6 +4,8 @@ An unofficial interface for the Google API. Not affiliated with Google.
 
 The whole Google Cloud Pub/Sub API: topics, subscriptions, snapshots and schemas, as one typed interface.
 
+Class: composition.
+
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
 ## Install
@@ -12,6 +14,34 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Google Pubsub", package: "google-pubsub")`
 - `.product(name: "Google Pubsub HTTP Client", package: "google-pubsub")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Google Pubsub Test Support", package: "google-pubsub")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
+
+`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -106,7 +136,20 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - Streaming pull (`StreamingPull`): Google offers it over gRPC alone, and its description of the REST API does not hold it.
 - `PublishOperation` and `PubsubClientTelemetry`: the description declares these messages, and no operation takes or gives them.
-- A service account's sign-in: the client takes an access token. [google-identity](https://github.com/rule-interfaces/google-identity) gives one for a signed-in user, and not yet one for a service account's key.
+- Signing in: the client takes an access token, and [google-identity](https://github.com/rule-interfaces/google-identity) gives one. A server signs in with the key file of a service account, through the product `Google Identity Service` (trait `Service`); `http` is an `HTTP.Client`, and the session asks for a new token before the old one ends, so ask it for `access()` before each use:
+
+  ```swift
+  let account = try Google.Identity.Service.Account(file: file)
+  let session = Google.Identity.Service.Session(
+      account,
+      scope: "https://www.googleapis.com/auth/pubsub",
+      over: Google.Identity.Tokens(over: Google.Identity.client(over: http)),
+      clock: Clock.Wall { Time.Instant.realtime() }
+  )
+  let pubsub = Google.Pubsub.API(over: try Google.Pubsub.client(access: try await session.access(), over: http))
+  ```
+
+  A program that runs at Google needs no key: `Google.Identity.Service.Session(over: Google.Identity.Metadata(over: Google.Identity.client(over: http)), clock: clock)`.
 
 ## Notice
 
