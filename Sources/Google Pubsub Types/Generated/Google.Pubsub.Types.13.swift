@@ -1,5 +1,7 @@
 public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -18,7 +20,7 @@ extension Google.Pubsub {
         @Named("maxBytes")
         public var maxBytes: Coder::Coder.Text<Int64>?
         @Named("maxDuration")
-        public var maxDuration: String?
+        public var maxDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
         @Named("maxMessages")
         public var maxMessages: Coder::Coder.Text<Int64>?
         @Named("serviceAccountEmail")
@@ -34,7 +36,7 @@ extension Google.Pubsub {
             filenamePrefix: String? = nil,
             filenameSuffix: String? = nil,
             maxBytes: Coder::Coder.Text<Int64>? = nil,
-            maxDuration: String? = nil,
+            maxDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
             maxMessages: Coder::Coder.Text<Int64>? = nil,
             serviceAccountEmail: String? = nil,
             state: Google.Pubsub.CloudStorageConfig.State? = nil,

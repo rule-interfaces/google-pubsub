@@ -1,3 +1,5 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_Pubsub_Types
 
 extension Google.Pubsub.Path.Project {
@@ -19,7 +21,7 @@ extension Google.Pubsub.Path.Project.Topic {
         ingestionDataSourceSettings: Google.Pubsub.IngestionDataSourceSettings? = nil,
         kmsKeyName: String? = nil,
         labels: [String: String]? = nil,
-        messageRetentionDuration: String? = nil,
+        messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
         messageStoragePolicy: Google.Pubsub.MessageStoragePolicy? = nil,
         messageTransforms: [Google.Pubsub.MessageTransform]? = nil,
         name: String? = nil,
@@ -47,7 +49,7 @@ extension Google.Pubsub.Path.Project.Topic {
         )
     }
 
-    public func update(topic: Google.Pubsub.Topic, updateMask: String) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Topic {
+    public func update(topic: Google.Pubsub.Topic, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Topic {
         try await self.contract.projects.topics.update(projectId: self.projectId, topicId: self.topicId, GooglePubsubContracts.API.Projects.Topics.Request.Update(topic: topic, updateMask: updateMask))
     }
 

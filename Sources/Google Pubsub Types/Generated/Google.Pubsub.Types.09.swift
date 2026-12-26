@@ -1,4 +1,7 @@
+public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -27,7 +30,7 @@ extension Google.Pubsub {
         public var filter: String?
         public var labels: [String: String]?
         @Named("messageRetentionDuration")
-        public var messageRetentionDuration: String?
+        public var messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
         @Named("messageTransforms")
         public var messageTransforms: [Google.Pubsub.MessageTransform]?
         public var name: String?
@@ -41,7 +44,7 @@ extension Google.Pubsub {
         public var tags: [String: String]?
         public var topic: String?
         @Named("topicMessageRetentionDuration")
-        public var topicMessageRetentionDuration: String?
+        public var topicMessageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
 
         public init(
             ackDeadlineSeconds: Int32? = nil,
@@ -56,7 +59,7 @@ extension Google.Pubsub {
             expirationPolicy: Google.Pubsub.ExpirationPolicy? = nil,
             filter: String? = nil,
             labels: [String: String]? = nil,
-            messageRetentionDuration: String? = nil,
+            messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
             messageTransforms: [Google.Pubsub.MessageTransform]? = nil,
             name: String? = nil,
             pushConfig: Google.Pubsub.PushConfig? = nil,
@@ -65,7 +68,7 @@ extension Google.Pubsub {
             state: Google.Pubsub.Subscription.State? = nil,
             tags: [String: String]? = nil,
             topic: String? = nil,
-            topicMessageRetentionDuration: String? = nil
+            topicMessageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
         ) {
             self.ackDeadlineSeconds = ackDeadlineSeconds
             self.analyticsHubSubscriptionInfo = analyticsHubSubscriptionInfo

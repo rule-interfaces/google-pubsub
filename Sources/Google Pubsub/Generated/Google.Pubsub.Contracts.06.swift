@@ -1,6 +1,10 @@
+public import Coder
 import Coder_Macros
 public import Form
 public import Form_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
 public import Google_Pubsub_Types
 public import HTTP
 import HTTP_Router
@@ -159,7 +163,7 @@ extension GooglePubsubContracts.API.Projects.Topics.Request {
         public var kmsKeyName: String?
         public var labels: [String: String]?
         @Named("messageRetentionDuration")
-        public var messageRetentionDuration: String?
+        public var messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
         @Named("messageStoragePolicy")
         public var messageStoragePolicy: Google.Pubsub.MessageStoragePolicy?
         @Named("messageTransforms")
@@ -176,7 +180,7 @@ extension GooglePubsubContracts.API.Projects.Topics.Request {
             ingestionDataSourceSettings: Google.Pubsub.IngestionDataSourceSettings? = nil,
             kmsKeyName: String? = nil,
             labels: [String: String]? = nil,
-            messageRetentionDuration: String? = nil,
+            messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
             messageStoragePolicy: Google.Pubsub.MessageStoragePolicy? = nil,
             messageTransforms: [Google.Pubsub.MessageTransform]? = nil,
             name: String? = nil,
@@ -205,9 +209,9 @@ extension GooglePubsubContracts.API.Projects.Topics.Request {
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var topic: Google.Pubsub.Topic
         @Named("updateMask")
-        public var updateMask: String
+        public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>
 
-        public init(topic: Google.Pubsub.Topic, updateMask: String) {
+        public init(topic: Google.Pubsub.Topic, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) {
             self.topic = topic
             self.updateMask = updateMask
         }

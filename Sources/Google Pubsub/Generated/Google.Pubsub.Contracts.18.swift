@@ -1,4 +1,5 @@
 public import Coder
+public import Google_Protocol_Buffers
 public import Google_Pubsub_Types
 public import IETF_RFC_3339
 public import JSON
@@ -41,7 +42,7 @@ extension Google.Pubsub.Path.Project.Subscription {
         expirationPolicy: Google.Pubsub.ExpirationPolicy? = nil,
         filter: String? = nil,
         labels: [String: String]? = nil,
-        messageRetentionDuration: String? = nil,
+        messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
         messageTransforms: [Google.Pubsub.MessageTransform]? = nil,
         name: String? = nil,
         pushConfig: Google.Pubsub.PushConfig? = nil,
@@ -50,7 +51,7 @@ extension Google.Pubsub.Path.Project.Subscription {
         state: GooglePubsubContracts.API.Projects.Subscriptions.Request.Create.State? = nil,
         tags: [String: String]? = nil,
         topic: String? = nil,
-        topicMessageRetentionDuration: String? = nil
+        topicMessageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
     ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Subscription {
         try await self.contract.projects.subscriptions.create(
             projectId: self.projectId,
@@ -82,7 +83,7 @@ extension Google.Pubsub.Path.Project.Subscription {
         )
     }
 
-    public func update(subscription: Google.Pubsub.Subscription, updateMask: String) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Subscription {
+    public func update(subscription: Google.Pubsub.Subscription, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Subscription {
         try await self.contract.projects.subscriptions.update(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,

@@ -1,3 +1,5 @@
+public import Coder
+public import Google_Protocol_Buffers
 public import Google_Pubsub_Types
 
 extension Google.Pubsub.Path.Project {
@@ -23,7 +25,7 @@ extension Google.Pubsub.Path.Project.Snapshot {
         )
     }
 
-    public func update(snapshot: Google.Pubsub.Snapshot, updateMask: String) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot {
+    public func update(snapshot: Google.Pubsub.Snapshot, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot {
         try await self.contract.projects.snapshots.update(
             projectId: self.projectId,
             snapshotId: self.snapshotId,

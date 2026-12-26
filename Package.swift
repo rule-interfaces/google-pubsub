@@ -22,6 +22,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/google-publications", branch: "main"),
+        .package(url: "https://github.com/rule-codes/google-protocol-buffers", branch: "main", traits: ["Form", "JSON"]),
         .package(
             url: "https://github.com/rule-codes/google-discovery",
             branch: "main",
@@ -58,6 +59,8 @@ let package = Package(
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Google", package: "google-publications"),
+                .product(name: "Google Protocol Buffers", package: "google-protocol-buffers"),
+                .product(name: "Google Protocol Buffers JSON", package: "google-protocol-buffers"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
@@ -80,6 +83,9 @@ let package = Package(
                 .product(name: "Form IETF RFC 3339", package: "form"),
                 .product(name: "Form IETF RFC 4648", package: "form"),
                 .product(name: "Form Macros", package: "form"),
+                .product(name: "Google Protocol Buffers", package: "google-protocol-buffers"),
+                .product(name: "Google Protocol Buffers Form", package: "google-protocol-buffers"),
+                .product(name: "Google Protocol Buffers JSON", package: "google-protocol-buffers"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Form", package: "http-router"),

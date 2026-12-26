@@ -1,4 +1,7 @@
+public import Coder
 import Coder_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_JSON
 public import JSON
 public import JSON_Macros
 
@@ -11,7 +14,7 @@ extension Google.Pubsub {
         public var kmsKeyName: String?
         public var labels: [String: String]?
         @Named("messageRetentionDuration")
-        public var messageRetentionDuration: String?
+        public var messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
         @Named("messageStoragePolicy")
         public var messageStoragePolicy: Google.Pubsub.MessageStoragePolicy?
         @Named("messageTransforms")
@@ -28,7 +31,7 @@ extension Google.Pubsub {
             ingestionDataSourceSettings: Google.Pubsub.IngestionDataSourceSettings? = nil,
             kmsKeyName: String? = nil,
             labels: [String: String]? = nil,
-            messageRetentionDuration: String? = nil,
+            messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
             messageStoragePolicy: Google.Pubsub.MessageStoragePolicy? = nil,
             messageTransforms: [Google.Pubsub.MessageTransform]? = nil,
             name: String? = nil,

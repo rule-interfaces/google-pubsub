@@ -3,6 +3,9 @@ import Coder_Macros
 public import Form
 import Form_IETF_RFC_3339
 public import Form_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
 public import Google_Pubsub_Types
 public import HTTP
 import HTTP_Router
@@ -269,7 +272,7 @@ extension GooglePubsubContracts.API.Projects.Subscriptions.Request {
         public var filter: String?
         public var labels: [String: String]?
         @Named("messageRetentionDuration")
-        public var messageRetentionDuration: String?
+        public var messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
         @Named("messageTransforms")
         public var messageTransforms: [Google.Pubsub.MessageTransform]?
         public var name: String?
@@ -283,7 +286,7 @@ extension GooglePubsubContracts.API.Projects.Subscriptions.Request {
         public var tags: [String: String]?
         public var topic: String?
         @Named("topicMessageRetentionDuration")
-        public var topicMessageRetentionDuration: String?
+        public var topicMessageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
 
         public init(
             ackDeadlineSeconds: Int32? = nil,
@@ -298,7 +301,7 @@ extension GooglePubsubContracts.API.Projects.Subscriptions.Request {
             expirationPolicy: Google.Pubsub.ExpirationPolicy? = nil,
             filter: String? = nil,
             labels: [String: String]? = nil,
-            messageRetentionDuration: String? = nil,
+            messageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil,
             messageTransforms: [Google.Pubsub.MessageTransform]? = nil,
             name: String? = nil,
             pushConfig: Google.Pubsub.PushConfig? = nil,
@@ -307,7 +310,7 @@ extension GooglePubsubContracts.API.Projects.Subscriptions.Request {
             state: GooglePubsubContracts.API.Projects.Subscriptions.Request.Create.State? = nil,
             tags: [String: String]? = nil,
             topic: String? = nil,
-            topicMessageRetentionDuration: String? = nil
+            topicMessageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>? = nil
         ) {
             self.ackDeadlineSeconds = ackDeadlineSeconds
             self.analyticsHubSubscriptionInfo = analyticsHubSubscriptionInfo
@@ -340,9 +343,9 @@ extension GooglePubsubContracts.API.Projects.Subscriptions.Request {
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var subscription: Google.Pubsub.Subscription
         @Named("updateMask")
-        public var updateMask: String
+        public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>
 
-        public init(subscription: Google.Pubsub.Subscription, updateMask: String) {
+        public init(subscription: Google.Pubsub.Subscription, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) {
             self.subscription = subscription
             self.updateMask = updateMask
         }

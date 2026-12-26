@@ -1,6 +1,10 @@
+public import Coder
 import Coder_Macros
 public import Form
 public import Form_Macros
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
 public import Google_Pubsub_Types
 public import HTTP
 import HTTP_Router
@@ -159,9 +163,9 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Request {
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var snapshot: Google.Pubsub.Snapshot
         @Named("updateMask")
-        public var updateMask: String
+        public var updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>
 
-        public init(snapshot: Google.Pubsub.Snapshot, updateMask: String) {
+        public init(snapshot: Google.Pubsub.Snapshot, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) {
             self.snapshot = snapshot
             self.updateMask = updateMask
         }
