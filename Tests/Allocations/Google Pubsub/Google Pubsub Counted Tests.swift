@@ -1,6 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
-    import Google_Pubsub_Types
+    import Google_Pubsub
     import HTTP
     import HTTP_Router
     import IETF_RFC_9110

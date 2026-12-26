@@ -17,7 +17,7 @@
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://pubsub.googleapis.com")
-            Self.record("Google.Pubsub.client(access:origin:over:)", expected: 14) {
+            Self.record("Google.Pubsub.client(access:origin:over:)", expected: 8) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Google.Pubsub.client(access: access, origin: origin, over: network))
                 } catch {}
