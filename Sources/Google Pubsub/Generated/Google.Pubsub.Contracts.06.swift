@@ -1,0 +1,307 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
+public import Google_Pubsub_Types
+public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+public import JSON
+public import JSON_Macros
+
+extension GooglePubsubContracts.API.Projects {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Topics: Topics.Interface, Sendable {
+        public protocol Interface {
+            var snapshots: GooglePubsubContracts.API.Projects.Topics.Snapshots { get }
+            var subscriptions: GooglePubsubContracts.API.Projects.Topics.Subscriptions { get }
+            func getIamPolicy(
+                projectId: String,
+                topicId: String,
+                _ query: GooglePubsubContracts.API.Projects.Topics.Request.GetIamPolicyQuery
+            ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy
+            func publish(projectId: String, topicId: String, _ request: GooglePubsubContracts.API.Projects.Topics.Request.Publish) async throws(Google.Pubsub.Failure) -> Google.Pubsub.PublishResponse
+            func setIamPolicy(projectId: String, topicId: String, _ request: GooglePubsubContracts.API.Projects.Topics.Request.SetIamPolicy) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy
+            func testIamPermissions(
+                projectId: String,
+                topicId: String,
+                _ request: GooglePubsubContracts.API.Projects.Topics.Request.TestIamPermissions
+            ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.TestIamPermissionsResponse
+            func get(projectId: String, topicId: String) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Topic
+            func create(projectId: String, topicId: String, _ request: GooglePubsubContracts.API.Projects.Topics.Request.Create) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Topic
+            func update(projectId: String, topicId: String, _ request: GooglePubsubContracts.API.Projects.Topics.Request.Update) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Topic
+            func delete(projectId: String, topicId: String) async throws(Google.Pubsub.Failure)
+            func list(projectId: String, _ query: GooglePubsubContracts.API.Projects.Topics.Request.ListQuery) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListTopicsResponse
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics: HTTP.Interface {}
+
+extension GooglePubsubContracts.API.Projects.Topics.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "topics"
+        \.topicId
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "v1/projects"
+        \.projectId
+        "topics"
+        \.topicId
+        HTTP.Body.json(GooglePubsubContracts.API.Projects.Topics.Request.Create.self)
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "v1/projects"
+        \.projectId
+        "topics"
+        \.topicId
+        HTTP.Body.json(GooglePubsubContracts.API.Projects.Topics.Request.Update.self)
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v1/projects"
+        \.projectId
+        "topics"
+        \.topicId
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.GetIamPolicy: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "topics"
+        HTTP.Segment.Value<String>(ending: ":getIamPolicy")
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Topics.Request.GetIamPolicyQuery.self)
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v1/projects"
+        \.projectId
+        "topics"
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Topics.Request.ListQuery.self)
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Publish: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "topics"
+        HTTP.Segment.Value<String>(ending: ":publish")
+        HTTP.Body.json(GooglePubsubContracts.API.Projects.Topics.Request.Publish.self)
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.SetIamPolicy: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "topics"
+        HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Body.json(GooglePubsubContracts.API.Projects.Topics.Request.SetIamPolicy.self)
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.TestIamPermissions: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/projects"
+        \.projectId
+        "topics"
+        HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Body.json(GooglePubsubContracts.API.Projects.Topics.Request.TestIamPermissions.self)
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics {
+    public enum Request {}
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        @Named("ingestionDataSourceSettings")
+        public var ingestionDataSourceSettings: Google.Pubsub.IngestionDataSourceSettings?
+        @Named("kmsKeyName")
+        public var kmsKeyName: String?
+        public var labels: [String: String]?
+        @Named("messageRetentionDuration")
+        public var messageRetentionDuration: String?
+        @Named("messageStoragePolicy")
+        public var messageStoragePolicy: Google.Pubsub.MessageStoragePolicy?
+        @Named("messageTransforms")
+        public var messageTransforms: [Google.Pubsub.MessageTransform]?
+        public var name: String?
+        @Named("satisfiesPzs")
+        public var satisfiesPzs: Bool?
+        @Named("schemaSettings")
+        public var schemaSettings: Google.Pubsub.SchemaSettings?
+        public var state: GooglePubsubContracts.API.Projects.Topics.Request.Create.State?
+        public var tags: [String: String]?
+
+        public init(
+            ingestionDataSourceSettings: Google.Pubsub.IngestionDataSourceSettings? = nil,
+            kmsKeyName: String? = nil,
+            labels: [String: String]? = nil,
+            messageRetentionDuration: String? = nil,
+            messageStoragePolicy: Google.Pubsub.MessageStoragePolicy? = nil,
+            messageTransforms: [Google.Pubsub.MessageTransform]? = nil,
+            name: String? = nil,
+            satisfiesPzs: Bool? = nil,
+            schemaSettings: Google.Pubsub.SchemaSettings? = nil,
+            state: GooglePubsubContracts.API.Projects.Topics.Request.Create.State? = nil,
+            tags: [String: String]? = nil
+        ) {
+            self.ingestionDataSourceSettings = ingestionDataSourceSettings
+            self.kmsKeyName = kmsKeyName
+            self.labels = labels
+            self.messageRetentionDuration = messageRetentionDuration
+            self.messageStoragePolicy = messageStoragePolicy
+            self.messageTransforms = messageTransforms
+            self.name = name
+            self.satisfiesPzs = satisfiesPzs
+            self.schemaSettings = schemaSettings
+            self.state = state
+            self.tags = tags
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var topic: Google.Pubsub.Topic
+        @Named("updateMask")
+        public var updateMask: String
+
+        public init(topic: Google.Pubsub.Topic, updateMask: String) {
+            self.topic = topic
+            self.updateMask = updateMask
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        @Named("options.requestedPolicyVersion")
+        public var optionsRequestedPolicyVersion: Int32?
+
+        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+            self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        @Named("pageSize")
+        public var pageSize: Int32?
+        @Named("pageToken")
+        public var pageToken: String?
+
+        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+            self.pageSize = pageSize
+            self.pageToken = pageToken
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Publish: Hashable, Sendable, JSON.Coded {
+        public var messages: [Google.Pubsub.PubsubMessage]
+
+        public init(messages: [Google.Pubsub.PubsubMessage]) {
+            self.messages = messages
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SetIamPolicy: Hashable, Sendable, JSON.Coded {
+        public var policy: Google.Pubsub.Policy
+
+        public init(policy: Google.Pubsub.Policy) {
+            self.policy = policy
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TestIamPermissions: Hashable, Sendable, JSON.Coded {
+        public var permissions: [String]?
+
+        public init(permissions: [String]? = nil) {
+            self.permissions = permissions
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request.Create.State {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "STATE_UNSPECIFIED": .stateUnspecified
+            case "ACTIVE": .active
+            case "INGESTION_RESOURCE_ERROR": .ingestionResourceError
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .stateUnspecified: "STATE_UNSPECIFIED"
+        case .active: "ACTIVE"
+        case .ingestionResourceError: "INGESTION_RESOURCE_ERROR"
+        case .other(let value): value
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Topics.Request.Create {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case stateUnspecified
+        case active
+        case ingestionResourceError
+        case other(String)
+    }
+}

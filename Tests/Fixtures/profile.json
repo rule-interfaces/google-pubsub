@@ -1,0 +1,11 @@
+{
+  "namespace": "Google.Pubsub",
+  "module": "Google Pubsub",
+  "root": "/v1",
+  "spelling": {"verb": ":"},
+  "operations": {
+    "PUT /v1/projects/{project_id}/snapshots/{snapshot_id}": "create",
+    "PUT /v1/projects/{project_id}/subscriptions/{subscription_id}": "create",
+    "PUT /v1/projects/{project_id}/topics/{topic_id}": "create"
+  }
+}
