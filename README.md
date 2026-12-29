@@ -1,12 +1,12 @@
 # google-pubsub
 
-An unofficial interface for the Google API. Not affiliated with Google.
+An unofficial interface for the Google API. Not affiliated with or endorsed by Google.
 
 The whole Google Cloud Pub/Sub API: topics, subscriptions, snapshots and schemas, as one typed interface.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -24,10 +24,6 @@ Module `Either` here has the same name as the one of pointfreeco/swift-prelude; 
 `.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
 
 Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
-
-Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
-
-`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
 
 Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
 
@@ -233,67 +229,67 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ### `GooglePubsubContracts.API.Projects.Schemas`
 
-- `commit(projectId:schemaId:_:)`: `POST /{projectId}`
-- `deleteRevision(projectId:schemaId:_:)`: `DELETE /{projectId}`
-- `getIamPolicy(projectId:schemaId:_:)`: `GET /{projectId}`
-- `listRevisions(projectId:schemaId:_:)`: `GET /{projectId}`
-- `rollback(projectId:schemaId:_:)`: `POST /{projectId}`
-- `setIamPolicy(projectId:schemaId:_:)`: `POST /{projectId}`
-- `testIamPermissions(projectId:schemaId:_:)`: `POST /{projectId}`
-- `list(projectId:_:)`: `GET /`
-- `create(projectId:_:_:)`: `POST /`
-- `get(projectId:schemaId:_:)`: `GET /`
-- `delete(projectId:schemaId:)`: `DELETE /`
-- `validate(projectId:_:)`: `POST /`
-- `validateMessage(projectId:_:)`: `POST /`
+- `commit(projectId:schemaId:_:)`: `POST /v1/projects/{projectId}/schemas/{schemaId}:commit`
+- `deleteRevision(projectId:schemaId:_:)`: `DELETE /v1/projects/{projectId}/schemas/{schemaId}:deleteRevision`
+- `getIamPolicy(projectId:schemaId:_:)`: `GET /v1/projects/{projectId}/schemas/{schemaId}:getIamPolicy`
+- `listRevisions(projectId:schemaId:_:)`: `GET /v1/projects/{projectId}/schemas/{schemaId}:listRevisions`
+- `rollback(projectId:schemaId:_:)`: `POST /v1/projects/{projectId}/schemas/{schemaId}:rollback`
+- `setIamPolicy(projectId:schemaId:_:)`: `POST /v1/projects/{projectId}/schemas/{schemaId}:setIamPolicy`
+- `testIamPermissions(projectId:schemaId:_:)`: `POST /v1/projects/{projectId}/schemas/{schemaId}:testIamPermissions`
+- `list(projectId:_:)`: `GET /v1/projects/{projectId}/schemas`
+- `create(projectId:_:_:)`: `POST /v1/projects/{projectId}/schemas`
+- `get(projectId:schemaId:_:)`: `GET /v1/projects/{projectId}/schemas/{schemaId}`
+- `delete(projectId:schemaId:)`: `DELETE /v1/projects/{projectId}/schemas/{schemaId}`
+- `validate(projectId:_:)`: `POST /v1/projects/{projectId}/schemas:validate`
+- `validateMessage(projectId:_:)`: `POST /v1/projects/{projectId}/schemas:validateMessage`
 
 ### `GooglePubsubContracts.API.Projects.Snapshots`
 
-- `getIamPolicy(projectId:snapshotId:_:)`: `GET /{projectId}`
-- `setIamPolicy(projectId:snapshotId:_:)`: `POST /{projectId}`
-- `testIamPermissions(projectId:snapshotId:_:)`: `POST /{projectId}`
-- `get(projectId:snapshotId:)`: `GET /`
-- `create(projectId:snapshotId:_:)`: `PUT /`
-- `update(projectId:snapshotId:_:)`: `PATCH /`
-- `delete(projectId:snapshotId:)`: `DELETE /`
-- `list(projectId:_:)`: `GET /`
+- `getIamPolicy(projectId:snapshotId:_:)`: `GET /v1/projects/{projectId}/snapshots/{snapshotId}:getIamPolicy`
+- `setIamPolicy(projectId:snapshotId:_:)`: `POST /v1/projects/{projectId}/snapshots/{snapshotId}:setIamPolicy`
+- `testIamPermissions(projectId:snapshotId:_:)`: `POST /v1/projects/{projectId}/snapshots/{snapshotId}:testIamPermissions`
+- `get(projectId:snapshotId:)`: `GET /v1/projects/{projectId}/snapshots/{snapshotId}`
+- `create(projectId:snapshotId:_:)`: `PUT /v1/projects/{projectId}/snapshots/{snapshotId}`
+- `update(projectId:snapshotId:_:)`: `PATCH /v1/projects/{projectId}/snapshots/{snapshotId}`
+- `delete(projectId:snapshotId:)`: `DELETE /v1/projects/{projectId}/snapshots/{snapshotId}`
+- `list(projectId:_:)`: `GET /v1/projects/{projectId}/snapshots`
 
 ### `GooglePubsubContracts.API.Projects.Subscriptions`
 
-- `acknowledge(projectId:subscriptionId:_:)`: `POST /{projectId}`
-- `detach(projectId:subscriptionId:)`: `POST /{projectId}`
-- `getIamPolicy(projectId:subscriptionId:_:)`: `GET /{projectId}`
-- `modifyAckDeadline(projectId:subscriptionId:_:)`: `POST /{projectId}`
-- `modifyPushConfig(projectId:subscriptionId:_:)`: `POST /{projectId}`
-- `pull(projectId:subscriptionId:_:)`: `POST /{projectId}`
-- `seek(projectId:subscriptionId:_:)`: `POST /{projectId}`
-- `setIamPolicy(projectId:subscriptionId:_:)`: `POST /{projectId}`
-- `testIamPermissions(projectId:subscriptionId:_:)`: `POST /{projectId}`
-- `get(projectId:subscriptionId:)`: `GET /`
-- `create(projectId:subscriptionId:_:)`: `PUT /`
-- `update(projectId:subscriptionId:_:)`: `PATCH /`
-- `delete(projectId:subscriptionId:)`: `DELETE /`
-- `list(projectId:_:)`: `GET /`
+- `acknowledge(projectId:subscriptionId:_:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:acknowledge`
+- `detach(projectId:subscriptionId:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:detach`
+- `getIamPolicy(projectId:subscriptionId:_:)`: `GET /v1/projects/{projectId}/subscriptions/{subscriptionId}:getIamPolicy`
+- `modifyAckDeadline(projectId:subscriptionId:_:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:modifyAckDeadline`
+- `modifyPushConfig(projectId:subscriptionId:_:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:modifyPushConfig`
+- `pull(projectId:subscriptionId:_:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:pull`
+- `seek(projectId:subscriptionId:_:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:seek`
+- `setIamPolicy(projectId:subscriptionId:_:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:setIamPolicy`
+- `testIamPermissions(projectId:subscriptionId:_:)`: `POST /v1/projects/{projectId}/subscriptions/{subscriptionId}:testIamPermissions`
+- `get(projectId:subscriptionId:)`: `GET /v1/projects/{projectId}/subscriptions/{subscriptionId}`
+- `create(projectId:subscriptionId:_:)`: `PUT /v1/projects/{projectId}/subscriptions/{subscriptionId}`
+- `update(projectId:subscriptionId:_:)`: `PATCH /v1/projects/{projectId}/subscriptions/{subscriptionId}`
+- `delete(projectId:subscriptionId:)`: `DELETE /v1/projects/{projectId}/subscriptions/{subscriptionId}`
+- `list(projectId:_:)`: `GET /v1/projects/{projectId}/subscriptions`
 
 ### `GooglePubsubContracts.API.Projects.Topics`
 
-- `getIamPolicy(projectId:topicId:_:)`: `GET /{projectId}`
-- `publish(projectId:topicId:_:)`: `POST /{projectId}`
-- `setIamPolicy(projectId:topicId:_:)`: `POST /{projectId}`
-- `testIamPermissions(projectId:topicId:_:)`: `POST /{projectId}`
-- `get(projectId:topicId:)`: `GET /`
-- `create(projectId:topicId:_:)`: `PUT /`
-- `update(projectId:topicId:_:)`: `PATCH /`
-- `delete(projectId:topicId:)`: `DELETE /`
-- `list(projectId:_:)`: `GET /`
+- `getIamPolicy(projectId:topicId:_:)`: `GET /v1/projects/{projectId}/topics/{topicId}:getIamPolicy`
+- `publish(projectId:topicId:_:)`: `POST /v1/projects/{projectId}/topics/{topicId}:publish`
+- `setIamPolicy(projectId:topicId:_:)`: `POST /v1/projects/{projectId}/topics/{topicId}:setIamPolicy`
+- `testIamPermissions(projectId:topicId:_:)`: `POST /v1/projects/{projectId}/topics/{topicId}:testIamPermissions`
+- `get(projectId:topicId:)`: `GET /v1/projects/{projectId}/topics/{topicId}`
+- `create(projectId:topicId:_:)`: `PUT /v1/projects/{projectId}/topics/{topicId}`
+- `update(projectId:topicId:_:)`: `PATCH /v1/projects/{projectId}/topics/{topicId}`
+- `delete(projectId:topicId:)`: `DELETE /v1/projects/{projectId}/topics/{topicId}`
+- `list(projectId:_:)`: `GET /v1/projects/{projectId}/topics`
 
 ### `GooglePubsubContracts.API.Projects.Topics.Snapshots`
 
-- `list(projectId:topicId:_:)`: `GET /`
+- `list(projectId:topicId:_:)`: `GET /v1/projects/{projectId}/topics/{topicId}/snapshots`
 
 ### `GooglePubsubContracts.API.Projects.Topics.Subscriptions`
 
-- `list(projectId:topicId:_:)`: `GET /`
+- `list(projectId:topicId:_:)`: `GET /v1/projects/{projectId}/topics/{topicId}/subscriptions`
 
 ## Laws
 
