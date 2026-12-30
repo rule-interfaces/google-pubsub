@@ -23,10 +23,10 @@ import Testing
     @Test
     func `a mask of two paths is made and sent`() throws {
         let mask = try #require(Google.ProtocolBuffers.FieldMask(jsonPaths: ["labels", "messageRetentionDuration"]))
-        let text = Coder.Text(mask).text
+        let text = try Coder.Text(mask).text
         #expect(text == "labels,messageRetentionDuration")
         #expect(Coder.Text<Google.ProtocolBuffers.FieldMask>(text: text).value == mask)
         let duration = try #require(Google.ProtocolBuffers.Duration(seconds: 3, nanoseconds: 500_000_000))
-        #expect(Coder.Text(duration).text == "3.500s")
+        #expect(try Coder.Text(duration).text == "3.500s")
     }
 }
