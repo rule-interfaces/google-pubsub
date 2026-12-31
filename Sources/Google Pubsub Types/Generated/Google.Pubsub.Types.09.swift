@@ -46,6 +46,7 @@ extension Google.Pubsub {
         @Named("topicMessageRetentionDuration")
         public var topicMessageRetentionDuration: Coder::Coder.Text<Google.ProtocolBuffers.Duration>?
 
+        @inline(never)
         public init(
             ackDeadlineSeconds: Int32? = nil,
             analyticsHubSubscriptionInfo: Google.Pubsub.AnalyticsHubSubscriptionInfo? = nil,

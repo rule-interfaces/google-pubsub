@@ -23,7 +23,12 @@ extension GooglePubsubContracts.API.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Schemas: Schemas.Interface, Sendable {
         public protocol Interface {
-            func commit(projectId: String, schemaId: String, _ request: GooglePubsubContracts.API.Projects.Schemas.Request.Commit) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Schema
+            func commit(
+                projectId: String,
+                schemaId: String,
+                _ query: GooglePubsubContracts.API.Projects.Schemas.Request.CommitQuery,
+                _ request: GooglePubsubContracts.API.Projects.Schemas.Request.Commit
+            ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Schema
             func deleteRevision(
                 projectId: String,
                 schemaId: String,
@@ -39,15 +44,22 @@ extension GooglePubsubContracts.API.Projects {
                 schemaId: String,
                 _ query: GooglePubsubContracts.API.Projects.Schemas.Request.ListRevisionsQuery
             ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListSchemaRevisionsResponse
-            func rollback(projectId: String, schemaId: String, _ request: GooglePubsubContracts.API.Projects.Schemas.Request.Rollback) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Schema
+            func rollback(
+                projectId: String,
+                schemaId: String,
+                _ query: GooglePubsubContracts.API.Projects.Schemas.Request.RollbackQuery,
+                _ request: GooglePubsubContracts.API.Projects.Schemas.Request.Rollback
+            ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Schema
             func setIamPolicy(
                 projectId: String,
                 schemaId: String,
+                _ query: GooglePubsubContracts.API.Projects.Schemas.Request.SetIamPolicyQuery,
                 _ request: GooglePubsubContracts.API.Projects.Schemas.Request.SetIamPolicy
             ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy
             func testIamPermissions(
                 projectId: String,
                 schemaId: String,
+                _ query: GooglePubsubContracts.API.Projects.Schemas.Request.TestIamPermissionsQuery,
                 _ request: GooglePubsubContracts.API.Projects.Schemas.Request.TestIamPermissions
             ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.TestIamPermissionsResponse
             func list(projectId: String, _ query: GooglePubsubContracts.API.Projects.Schemas.Request.ListQuery) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListSchemasResponse
@@ -58,8 +70,16 @@ extension GooglePubsubContracts.API.Projects {
             ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Schema
             func get(projectId: String, schemaId: String, _ query: GooglePubsubContracts.API.Projects.Schemas.Request.GetQuery) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Schema
             func delete(projectId: String, schemaId: String) async throws(Google.Pubsub.Failure)
-            func validate(projectId: String, _ request: GooglePubsubContracts.API.Projects.Schemas.Request.Validate) async throws(Google.Pubsub.Failure) -> JSON
-            func validateMessage(projectId: String, _ request: GooglePubsubContracts.API.Projects.Schemas.Request.ValidateMessage) async throws(Google.Pubsub.Failure) -> JSON
+            func validate(
+                projectId: String,
+                _ query: GooglePubsubContracts.API.Projects.Schemas.Request.ValidateQuery,
+                _ request: GooglePubsubContracts.API.Projects.Schemas.Request.Validate
+            ) async throws(Google.Pubsub.Failure) -> JSON
+            func validateMessage(
+                projectId: String,
+                _ query: GooglePubsubContracts.API.Projects.Schemas.Request.ValidateMessageQuery,
+                _ request: GooglePubsubContracts.API.Projects.Schemas.Request.ValidateMessage
+            ) async throws(Google.Pubsub.Failure) -> JSON
         }
     }
 }
@@ -74,6 +94,7 @@ extension GooglePubsubContracts.API.Projects.Schemas.Commit: HTTP.Operation {
         \.projectId
         "schemas"
         HTTP.Segment.Value<String>(ending: ":commit")
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Schemas.Request.CommitQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Schemas.Request.Commit.self)
     }
 }
@@ -168,6 +189,7 @@ extension GooglePubsubContracts.API.Projects.Schemas.Rollback: HTTP.Operation {
         \.projectId
         "schemas"
         HTTP.Segment.Value<String>(ending: ":rollback")
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Schemas.Request.RollbackQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Schemas.Request.Rollback.self)
     }
 }
@@ -180,6 +202,7 @@ extension GooglePubsubContracts.API.Projects.Schemas.SetIamPolicy: HTTP.Operatio
         \.projectId
         "schemas"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Schemas.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Schemas.Request.SetIamPolicy.self)
     }
 }
@@ -192,6 +215,7 @@ extension GooglePubsubContracts.API.Projects.Schemas.TestIamPermissions: HTTP.Op
         \.projectId
         "schemas"
         HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Schemas.Request.TestIamPermissionsQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Schemas.Request.TestIamPermissions.self)
     }
 }
@@ -203,6 +227,7 @@ extension GooglePubsubContracts.API.Projects.Schemas.Validate: HTTP.Operation {
         "v1/projects"
         \.projectId
         "schemas:validate"
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Schemas.Request.ValidateQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Schemas.Request.Validate.self)
     }
 }
@@ -214,12 +239,24 @@ extension GooglePubsubContracts.API.Projects.Schemas.ValidateMessage: HTTP.Opera
         "v1/projects"
         \.projectId
         "schemas:validateMessage"
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Schemas.Request.ValidateMessageQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Schemas.Request.ValidateMessage.self)
     }
 }
 
 extension GooglePubsubContracts.API.Projects.Schemas {
     public enum Request {}
+}
+
+extension GooglePubsubContracts.API.Projects.Schemas.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CommitQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GooglePubsubContracts.API.Projects.Schemas.Request {
@@ -241,11 +278,13 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
         @Named("pageToken")
         public var pageToken: String?
         public var view: GooglePubsubContracts.API.Projects.Schemas.Request.ListQuery.View?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil, view: GooglePubsubContracts.API.Projects.Schemas.Request.ListQuery.View? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, view: GooglePubsubContracts.API.Projects.Schemas.Request.ListQuery.View? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -255,9 +294,11 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("schemaId")
         public var schemaId: String?
+        public var fields: String?
 
-        public init(schemaId: String? = nil) {
+        public init(schemaId: String? = nil, fields: String? = nil) {
             self.schemaId = schemaId
+            self.fields = fields
         }
     }
 }
@@ -297,9 +338,11 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var view: GooglePubsubContracts.API.Projects.Schemas.Request.GetQuery.View?
+        public var fields: String?
 
-        public init(view: GooglePubsubContracts.API.Projects.Schemas.Request.GetQuery.View? = nil) {
+        public init(view: GooglePubsubContracts.API.Projects.Schemas.Request.GetQuery.View? = nil, fields: String? = nil) {
             self.view = view
+            self.fields = fields
         }
     }
 }
@@ -309,9 +352,11 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
     public struct DeleteRevisionQuery: Hashable, Sendable, Form.Coded {
         @Named("revisionId")
         public var revisionId: String?
+        public var fields: String?
 
-        public init(revisionId: String? = nil) {
+        public init(revisionId: String? = nil, fields: String? = nil) {
             self.revisionId = revisionId
+            self.fields = fields
         }
     }
 }
@@ -321,9 +366,11 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
         }
     }
 }
@@ -336,11 +383,24 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
         @Named("pageToken")
         public var pageToken: String?
         public var view: GooglePubsubContracts.API.Projects.Schemas.Request.ListRevisionsQuery.View?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil, view: GooglePubsubContracts.API.Projects.Schemas.Request.ListRevisionsQuery.View? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, view: GooglePubsubContracts.API.Projects.Schemas.Request.ListRevisionsQuery.View? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
             self.view = view
+            self.fields = fields
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Schemas.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct RollbackQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -358,12 +418,34 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
 }
 
 extension GooglePubsubContracts.API.Projects.Schemas.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Schemas.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct SetIamPolicy: Hashable, Sendable, JSON.Coded {
         public var policy: Google.Pubsub.Policy
 
         public init(policy: Google.Pubsub.Policy) {
             self.policy = policy
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Schemas.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -380,12 +462,34 @@ extension GooglePubsubContracts.API.Projects.Schemas.Request {
 }
 
 extension GooglePubsubContracts.API.Projects.Schemas.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ValidateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Schemas.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Validate: Hashable, Sendable, JSON.Coded {
         public var schema: Google.Pubsub.Schema
 
         public init(schema: Google.Pubsub.Schema) {
             self.schema = schema
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Schemas.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ValidateMessageQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

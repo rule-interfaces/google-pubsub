@@ -12,7 +12,7 @@ extension Google.Pubsub.Path.Project {
 }
 
 extension Google.Pubsub.Path.Project.Topics {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListTopicsResponse {
-        try await self.contract.projects.topics.list(projectId: self.projectId, GooglePubsubContracts.API.Projects.Topics.Request.ListQuery(pageSize: pageSize, pageToken: pageToken))
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListTopicsResponse {
+        try await self.contract.projects.topics.list(projectId: self.projectId, GooglePubsubContracts.API.Projects.Topics.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields))
     }
 }

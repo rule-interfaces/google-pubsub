@@ -27,6 +27,7 @@ extension Google.Pubsub {
         public var state: Google.Pubsub.Topic.State?
         public var tags: [String: String]?
 
+        @inline(never)
         public init(
             ingestionDataSourceSettings: Google.Pubsub.IngestionDataSourceSettings? = nil,
             kmsKeyName: String? = nil,

@@ -28,16 +28,28 @@ extension GooglePubsubContracts.API.Projects {
             func setIamPolicy(
                 projectId: String,
                 snapshotId: String,
+                _ query: GooglePubsubContracts.API.Projects.Snapshots.Request.SetIamPolicyQuery,
                 _ request: GooglePubsubContracts.API.Projects.Snapshots.Request.SetIamPolicy
             ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy
             func testIamPermissions(
                 projectId: String,
                 snapshotId: String,
+                _ query: GooglePubsubContracts.API.Projects.Snapshots.Request.TestIamPermissionsQuery,
                 _ request: GooglePubsubContracts.API.Projects.Snapshots.Request.TestIamPermissions
             ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.TestIamPermissionsResponse
-            func get(projectId: String, snapshotId: String) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot
-            func create(projectId: String, snapshotId: String, _ request: GooglePubsubContracts.API.Projects.Snapshots.Request.Create) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot
-            func update(projectId: String, snapshotId: String, _ request: GooglePubsubContracts.API.Projects.Snapshots.Request.Update) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot
+            func get(projectId: String, snapshotId: String, _ query: GooglePubsubContracts.API.Projects.Snapshots.Request.GetQuery) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot
+            func create(
+                projectId: String,
+                snapshotId: String,
+                _ query: GooglePubsubContracts.API.Projects.Snapshots.Request.CreateQuery,
+                _ request: GooglePubsubContracts.API.Projects.Snapshots.Request.Create
+            ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot
+            func update(
+                projectId: String,
+                snapshotId: String,
+                _ query: GooglePubsubContracts.API.Projects.Snapshots.Request.UpdateQuery,
+                _ request: GooglePubsubContracts.API.Projects.Snapshots.Request.Update
+            ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Snapshot
             func delete(projectId: String, snapshotId: String) async throws(Google.Pubsub.Failure)
             func list(projectId: String, _ query: GooglePubsubContracts.API.Projects.Snapshots.Request.ListQuery) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListSnapshotsResponse
         }
@@ -54,6 +66,7 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Get: HTTP.Operation {
         \.projectId
         "snapshots"
         \.snapshotId
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Snapshots.Request.GetQuery.self)
     }
 }
 
@@ -65,6 +78,7 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Create: HTTP.Operation {
         \.projectId
         "snapshots"
         \.snapshotId
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Snapshots.Request.CreateQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Snapshots.Request.Create.self)
     }
 }
@@ -77,6 +91,7 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Update: HTTP.Operation {
         \.projectId
         "snapshots"
         \.snapshotId
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Snapshots.Request.UpdateQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Snapshots.Request.Update.self)
     }
 }
@@ -123,6 +138,7 @@ extension GooglePubsubContracts.API.Projects.Snapshots.SetIamPolicy: HTTP.Operat
         \.projectId
         "snapshots"
         HTTP.Segment.Value<String>(ending: ":setIamPolicy")
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Snapshots.Request.SetIamPolicyQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Snapshots.Request.SetIamPolicy.self)
     }
 }
@@ -135,12 +151,35 @@ extension GooglePubsubContracts.API.Projects.Snapshots.TestIamPermissions: HTTP.
         \.projectId
         "snapshots"
         HTTP.Segment.Value<String>(ending: ":testIamPermissions")
+        HTTP.Query.form(GooglePubsubContracts.API.Projects.Snapshots.Request.TestIamPermissionsQuery.self)
         HTTP.Body.json(GooglePubsubContracts.API.Projects.Snapshots.Request.TestIamPermissions.self)
     }
 }
 
 extension GooglePubsubContracts.API.Projects.Snapshots {
     public enum Request {}
+}
+
+extension GooglePubsubContracts.API.Projects.Snapshots.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Snapshots.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GooglePubsubContracts.API.Projects.Snapshots.Request {
@@ -154,6 +193,17 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Request {
             self.subscription = subscription
             self.labels = labels
             self.tags = tags
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Snapshots.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -177,9 +227,11 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Request {
     public struct GetIamPolicyQuery: Hashable, Sendable, Form.Coded {
         @Named("options.requestedPolicyVersion")
         public var optionsRequestedPolicyVersion: Int32?
+        public var fields: String?
 
-        public init(optionsRequestedPolicyVersion: Int32? = nil) {
+        public init(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) {
             self.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion
+            self.fields = fields
         }
     }
 }
@@ -191,10 +243,23 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Request {
         public var pageSize: Int32?
         @Named("pageToken")
         public var pageToken: String?
+        public var fields: String?
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
+        public init(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) {
             self.pageSize = pageSize
             self.pageToken = pageToken
+            self.fields = fields
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Snapshots.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SetIamPolicyQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
@@ -206,6 +271,17 @@ extension GooglePubsubContracts.API.Projects.Snapshots.Request {
 
         public init(policy: Google.Pubsub.Policy) {
             self.policy = policy
+        }
+    }
+}
+
+extension GooglePubsubContracts.API.Projects.Snapshots.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct TestIamPermissionsQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

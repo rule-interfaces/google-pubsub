@@ -13,11 +13,11 @@ extension Google.Pubsub.Path.Project.Topic {
 }
 
 extension Google.Pubsub.Path.Project.Topic.Subscriptions {
-    public func list(pageSize: Int32? = nil, pageToken: String? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListTopicSubscriptionsResponse {
+    public func list(pageSize: Int32? = nil, pageToken: String? = nil, fields: String? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.ListTopicSubscriptionsResponse {
         try await self.contract.projects.topics.subscriptions.list(
             projectId: self.projectId,
             topicId: self.topicId,
-            GooglePubsubContracts.API.Projects.Topics.Subscriptions.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+            GooglePubsubContracts.API.Projects.Topics.Subscriptions.Request.ListQuery(pageSize: pageSize, pageToken: pageToken, fields: fields)
         )
     }
 }

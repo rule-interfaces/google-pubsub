@@ -25,11 +25,16 @@ extension Google.Pubsub.Path.Project.Subscription {
         )
     }
 
-    public func get() async throws(Google.Pubsub.Failure) -> Google.Pubsub.Subscription {
-        try await self.contract.projects.subscriptions.get(projectId: self.projectId, subscriptionId: self.subscriptionId)
+    public func get(fields: String? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Subscription {
+        try await self.contract.projects.subscriptions.get(
+            projectId: self.projectId,
+            subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.GetQuery(fields: fields)
+        )
     }
 
     public func create(
+        fields: String? = nil,
         ackDeadlineSeconds: Int32? = nil,
         analyticsHubSubscriptionInfo: Google.Pubsub.AnalyticsHubSubscriptionInfo? = nil,
         bigqueryConfig: Google.Pubsub.BigQueryConfig? = nil,
@@ -56,6 +61,7 @@ extension Google.Pubsub.Path.Project.Subscription {
         try await self.contract.projects.subscriptions.create(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.CreateQuery(fields: fields),
             GooglePubsubContracts.API.Projects.Subscriptions.Request.Create(
                 ackDeadlineSeconds: ackDeadlineSeconds,
                 analyticsHubSubscriptionInfo: analyticsHubSubscriptionInfo,
@@ -83,23 +89,34 @@ extension Google.Pubsub.Path.Project.Subscription {
         )
     }
 
-    public func update(subscription: Google.Pubsub.Subscription, updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Subscription {
+    public func update(
+        subscription: Google.Pubsub.Subscription,
+        updateMask: Coder::Coder.Text<Google.ProtocolBuffers.FieldMask>,
+        fields: String? = nil
+    ) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Subscription {
         try await self.contract.projects.subscriptions.update(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.UpdateQuery(fields: fields),
             GooglePubsubContracts.API.Projects.Subscriptions.Request.Update(subscription: subscription, updateMask: updateMask)
         )
     }
 
     public func delete() async throws(Google.Pubsub.Failure) { try await self.contract.projects.subscriptions.delete(projectId: self.projectId, subscriptionId: self.subscriptionId) }
 
-    public func detach() async throws(Google.Pubsub.Failure) -> JSON { try await self.contract.projects.subscriptions.detach(projectId: self.projectId, subscriptionId: self.subscriptionId) }
+    public func detach(fields: String? = nil) async throws(Google.Pubsub.Failure) -> JSON {
+        try await self.contract.projects.subscriptions.detach(
+            projectId: self.projectId,
+            subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.DetachQuery(fields: fields)
+        )
+    }
 
-    public func getIamPolicy(optionsRequestedPolicyVersion: Int32? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy {
+    public func getIamPolicy(optionsRequestedPolicyVersion: Int32? = nil, fields: String? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy {
         try await self.contract.projects.subscriptions.getIamPolicy(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,
-            GooglePubsubContracts.API.Projects.Subscriptions.Request.GetIamPolicyQuery(optionsRequestedPolicyVersion: optionsRequestedPolicyVersion)
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.GetIamPolicyQuery(optionsRequestedPolicyVersion: optionsRequestedPolicyVersion, fields: fields)
         )
     }
 
@@ -119,34 +136,38 @@ extension Google.Pubsub.Path.Project.Subscription {
         )
     }
 
-    public func pull(maxMessages: Int32, returnImmediately: Bool? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.PullResponse {
+    public func pull(maxMessages: Int32, fields: String? = nil, returnImmediately: Bool? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.PullResponse {
         try await self.contract.projects.subscriptions.pull(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.PullQuery(fields: fields),
             GooglePubsubContracts.API.Projects.Subscriptions.Request.Pull(maxMessages: maxMessages, returnImmediately: returnImmediately)
         )
     }
 
-    public func seek(snapshot: String? = nil, time: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Google.Pubsub.Failure) -> JSON {
+    public func seek(fields: String? = nil, snapshot: String? = nil, time: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Google.Pubsub.Failure) -> JSON {
         try await self.contract.projects.subscriptions.seek(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.SeekQuery(fields: fields),
             GooglePubsubContracts.API.Projects.Subscriptions.Request.Seek(snapshot: snapshot, time: time)
         )
     }
 
-    public func setIamPolicy(policy: Google.Pubsub.Policy) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy {
+    public func setIamPolicy(policy: Google.Pubsub.Policy, fields: String? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.Policy {
         try await self.contract.projects.subscriptions.setIamPolicy(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.SetIamPolicyQuery(fields: fields),
             GooglePubsubContracts.API.Projects.Subscriptions.Request.SetIamPolicy(policy: policy)
         )
     }
 
-    public func testIamPermissions(permissions: [String]? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.TestIamPermissionsResponse {
+    public func testIamPermissions(fields: String? = nil, permissions: [String]? = nil) async throws(Google.Pubsub.Failure) -> Google.Pubsub.TestIamPermissionsResponse {
         try await self.contract.projects.subscriptions.testIamPermissions(
             projectId: self.projectId,
             subscriptionId: self.subscriptionId,
+            GooglePubsubContracts.API.Projects.Subscriptions.Request.TestIamPermissionsQuery(fields: fields),
             GooglePubsubContracts.API.Projects.Subscriptions.Request.TestIamPermissions(permissions: permissions)
         )
     }
