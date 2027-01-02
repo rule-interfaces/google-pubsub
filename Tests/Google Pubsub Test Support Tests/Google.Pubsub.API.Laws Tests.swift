@@ -7,7 +7,7 @@ import Testing
 extension `Google.Pubsub.API.Laws Tests` {
     static let calls: [(call: Google.Pubsub.API.Call, method: HTTP.Method, target: String)] = [
         (
-            .projects(.topics(.publish(.init(projectId: "p", topicId: "t", .init(), .init(messages: [.init(data: .init(bytes: "Hello".utf8.map(Byte.init(_:))))]))))),
+            .projects(.topics(.publish(.init(projectId: "p", topicId: "t", .init(), .init(messages: [.init(data: .init(bytes: [Byte](utf8: "Hello")))]))))),
             .post,
             "/v1/projects/p/topics/t:publish"
         ),
@@ -32,5 +32,18 @@ extension `Google.Pubsub.API.Laws Tests` {
         #expect(request.method == method)
         #expect(request.target.reference == target)
         #expect(try Google.Pubsub.API.Laws.reads(call))
+    }
+}
+
+extension `Google.Pubsub.API.Laws Tests` {
+    @Test
+    func `a call of each nested interface is read back by its own router`() throws {
+        #expect(try Google.Pubsub.API.Projects.Laws.reads(.topics(.get(.init(projectId: "p", topicId: "t", .init())))))
+        #expect(try Google.Pubsub.API.Projects.Schemas.Laws.reads(.get(.init(projectId: "p", schemaId: "s", .init()))))
+        #expect(try Google.Pubsub.API.Projects.Snapshots.Laws.reads(.getIamPolicy(.init(projectId: "p", snapshotId: "s", .init()))))
+        #expect(try Google.Pubsub.API.Projects.Subscriptions.Laws.reads(.get(.init(projectId: "p", subscriptionId: "s", .init()))))
+        #expect(try Google.Pubsub.API.Projects.Topics.Laws.reads(.get(.init(projectId: "p", topicId: "t", .init()))))
+        #expect(try Google.Pubsub.API.Projects.Topics.Snapshots.Laws.reads(.list(.init(projectId: "p", topicId: "t", .init()))))
+        #expect(try Google.Pubsub.API.Projects.Topics.Subscriptions.Laws.reads(.list(.init(projectId: "p", topicId: "t", .init()))))
     }
 }
